@@ -1,0 +1,33 @@
+/* Custom Styles */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.card {
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.list-group-item {
+  border-left: 3px solid transparent;
+}
+
+.list-group-item:hover {
+  border-left-color: #0d6efd;
+  background-color: #f8f9fa;
+}
+
+.badge {
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
