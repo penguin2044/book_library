@@ -1,2 +1,21 @@
-<h1>Subjects#index</h1>
-<p>Find me in app/views/subjects/index.html.erb</p>
+<div class="container">
+  <h1>Browse by Subject</h1>
+  <p class="text-muted"><%= Subject.count %> subjects in our collection</p>
+  
+  <div class="row">
+    <% @subjects.each do |subject| %>
+      <div class="col-md-4 mb-3">
+        <%= link_to subject_path(subject), class: 'text-decoration-none' do %>
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><%= subject.name %></h5>
+              <p class="card-text text-muted"><%= pluralize(subject.works.count, 'book') %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+  
+  <%= paginate @subjects %>
+</div>
