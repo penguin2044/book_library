@@ -1,2 +1,39 @@
-<h1>Works#search</h1>
-<p>Find me in app/views/works/search.html.erb</p>
+<div class="container">
+  <h1>Search Books</h1>
+  
+  <%= form_with url: search_path, method: :get, local: true, class: 'mb-4' do |f| %>
+    <div class="input-group input-group-lg">
+      <%= f.text_field :query, 
+          value: params[:query],
+          placeholder: "Enter book title...", 
+          class: 'form-control' %>
+      <%= f.submit "Search", class: 'btn btn-primary' %>
+    </div>
+  <% end %>
+  
+  <% if params[:query].present? %>
+    <% if @works.any? %>
+      <h3>Found <%= pluralize(@works.count, 'result') %></h3>
+      
+      <div class="list-group">
+        <% @works.each do |work| %>
+          <%= link_to work_path(work), class: 'list-group-item list-group-item-action' do %>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="mb-1"><%= work.title %></h5>
+                <p class="mb-1">by <%= work.author.name %></p>
+                <% if work.first_publish_year.present? %>
+                  <small class="text-muted">First published <%= work.first_publish_year %></small>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="alert alert-info">
+        No books found matching "<%= params[:query] %>". Try a different search term.
+      </div>
+    <% end %>
+  <% end %>
+</div>
