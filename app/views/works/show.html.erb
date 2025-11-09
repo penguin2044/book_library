@@ -1,2 +1,69 @@
-<h1>Works#show</h1>
-<p>Find me in app/views/works/show.html.erb</p>
+<div class="container">
+  <div class="row">
+    <div class="col-md-8">
+      <h1><%= @work.title %></h1>
+      
+      <p class="lead">
+        by <%= link_to @work.author.name, author_path(@work.author), class: 'text-primary' %>
+      </p>
+      
+      <% if @work.first_publish_year.present? %>
+        <p><strong>First Published:</strong> <%= @work.first_publish_year %></p>
+      <% end %>
+      
+      <% if @work.subjects.any? %>
+        <p>
+          <strong>Subjects:</strong>
+          <% @work.subjects.each do |subject| %>
+            <%= link_to subject.name, subject_path(subject), class: 'badge bg-secondary' %>
+          <% end %>
+        </p>
+      <% end %>
+      
+      <hr>
+      
+      <h3>Editions (<%= @work.editions.count %>)</h3>
+      
+      <% if @work.editions.any? %>
+        <div class="list-group">
+          <% @work.editions.each do |edition| %>
+            <div class="list-group-item">
+              <h5><%= edition.title %></h5>
+              <% if edition.isbn.present? %>
+                <p class="mb-1"><strong>ISBN:</strong> <%= edition.isbn %></p>
+              <% end %>
+              <% if edition.publisher.present? %>
+                <p class="mb-1"><strong>Publisher:</strong> <%= edition.publisher %></p>
+              <% end %>
+              <% if edition.publish_date.present? %>
+                <p class="mb-1"><strong>Published:</strong> <%= edition.publish_date %></p>
+              <% end %>
+              <% if edition.pages.present? %>
+                <p class="mb-1"><strong>Pages:</strong> <%= edition.pages %></p>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="text-muted">No editions available.</p>
+      <% end %>
+      
+      <div class="mt-4">
+        <%= link_to '← Back to All Books', works_path, class: 'btn btn-secondary' %>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">More by <%= @work.author.name %></h5>
+          <ul class="list-unstyled">
+            <% @work.author.works.where.not(id: @work.id).limit(5).each do |other_work| %>
+              <li><%= link_to other_work.title, work_path(other_work) %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

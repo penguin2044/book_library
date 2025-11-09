@@ -1,2 +1,29 @@
-<h1>Works#index</h1>
-<p>Find me in app/views/works/index.html.erb</p>
+<div class="container">
+  <h1>All Books</h1>
+  <p class="text-muted">Browse our collection of <%= Work.count %> books</p>
+  
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>First Published</th>
+        <th>Editions</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @works.each do |work| %>
+        <tr>
+          <td><strong><%= work.title %></strong></td>
+          <td><%= link_to work.author.name, author_path(work.author) %></td>
+          <td><%= work.first_publish_year %></td>
+          <td><%= work.editions.count %></td>
+          <td><%= link_to 'View Details', work_path(work), class: 'btn btn-sm btn-primary' %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  
+  <%= paginate @works %>
+</div>
