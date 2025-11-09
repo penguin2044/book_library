@@ -1,2 +1,141 @@
-<h1>Pages#about</h1>
-<p>Find me in app/views/pages/about.html.erb</p>
+<div class="container">
+  <h1>About This Project</h1>
+  
+  <hr>
+  
+  <h2>Project Overview</h2>
+  <p>
+    This is a Rails web application that provides a searchable database of books 
+    using data from the Open Library API. Users can browse books, authors, and subjects,
+    search for specific titles, and explore relationships between different works.
+  </p>
+  
+  <hr>
+  
+  <h2>Data Sources</h2>
+  
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Open Library Works API</h5>
+          <p class="card-text">
+            Fetching book works including titles, authors, and publication years.
+          </p>
+          <p class="text-muted small">
+            URL: <code>https://openlibrary.org/search.json</code>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">📖 Open Library Editions API</h5>
+          <p class="card-text">
+            Fetching specific editions with ISBNs, publishers, and page counts.
+          </p>
+          <p class="text-muted small">
+            URL: <code>https://openlibrary.org/works/{id}/editions.json</code>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Subject Data</h5>
+          <p class="card-text">
+            Categories and genres extracted from the Open Library search results.
+          </p>
+          <p class="text-muted small">
+            Integrated with Works API
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <hr>
+  
+  <h2>Database Structure</h2>
+  
+  <h4>Tables:</h4>
+  <ul>
+    <li><strong>Authors</strong> - Stores author information from Open Library</li>
+    <li><strong>Works</strong> - Stores book works (the core book concepts)</li>
+    <li><strong>Editions</strong> - Stores specific published editions with ISBN, publisher, etc.</li>
+    <li><strong>Subjects</strong> - Stores book categories and genres</li>
+    <li><strong>WorkSubjects</strong> - Join table connecting works and subjects (many-to-many)</li>
+  </ul>
+  
+  <h4>Relationships:</h4>
+  <ul>
+    <li><strong>One Author</strong> can write <strong>many Works</strong></li>
+    <li><strong>One Work</strong> can have <strong>many Editions</strong></li>
+    <li><strong>Works</strong> and <strong>Subjects</strong> have a <strong>many-to-many</strong> relationship</li>
+  </ul>
+  
+  <div class="alert alert-info">
+    <strong>Total Database Records:</strong>
+    <ul class="mb-0">
+      <li>Authors: <%= Author.count %></li>
+      <li>Works: <%= Work.count %></li>
+      <li>Editions: <%= Edition.count %></li>
+      <li>Subjects: <%= Subject.count %></li>
+      <li><strong>Total Rows: <%= Author.count + Work.count + Edition.count + Subject.count + WorkSubject.count %></strong></li>
+    </ul>
+  </div>
+  
+  <hr>
+  
+  <h2>ERD Diagram</h2>
+  <p>The database structure follows this Entity-Relationship Diagram:</p>
+  
+  <div class="bg-light p-4 rounded">
+    <pre style="font-family: monospace; font-size: 0.85em;">
+┌─────────────┐         ┌─────────────┐         ┌─────────────┐
+│   AUTHORS   │    1    │    WORKS    │    1    │  EDITIONS   │
+│             │────────<│             │────────<│             │
+│ id (PK)     │  many   │ author_id FK│  many   │ work_id FK  │
+└─────────────┘         └─────────────┘         └─────────────┘
+                              │   ▲
+                              │   │
+                         many │   │ many
+                              │   │
+                              ▼   │
+                        ┌──────────────┐
+                        │WORK_SUBJECTS │
+                        │ (join table) │
+                        └──────────────┘
+                              │   ▲
+                              │   │
+                         many │   │ many
+                              │   │
+                              ▼   │
+                        ┌─────────────┐
+                        │  SUBJECTS   │
+                        │             │
+                        │ id (PK)     │
+                        └─────────────┘
+    </pre>
+  </div>
+  
+  <hr>
+  
+  <h2>Features</h2>
+  <ul>
+    <li> Browse all books with pagination</li>
+    <li> View detailed information about each book</li>
+    <li> Browse authors and their works</li>
+    <li> Browse books by subject/genre</li>
+    <li>Search books by title</li>
+    <li> Responsive Bootstrap design</li>
+  </ul>
+  
+  <div class="mt-4">
+    <%= link_to '← Back to Home', root_path, class: 'btn btn-primary' %>
+  </div>
+</div>
