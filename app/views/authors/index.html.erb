@@ -1,2 +1,19 @@
-<h1>Authors#index</h1>
-<p>Find me in app/views/authors/index.html.erb</p>
+<div class="container">
+  <h1>All Authors</h1>
+  <p class="text-muted"><%= Author.count %> authors in our collection</p>
+  
+  <div class="row">
+    <% @authors.each do |author| %>
+      <div class="col-md-6 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title"><%= link_to author.name, author_path(author) %></h5>
+            <p class="card-text text-muted"><%= pluralize(author.works.count, 'work') %></p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  
+  <%= paginate @authors %>
+</div>
