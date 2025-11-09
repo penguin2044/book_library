@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  isbn: MyString
+  publisher: MyString
+  publish_date: MyString
+  pages: 1
+  ol_id: MyString
+  work: one
+
+two:
+  title: MyString
+  isbn: MyString
+  publisher: MyString
+  publish_date: MyString
+  pages: 1
+  ol_id: MyString
+  work: two
